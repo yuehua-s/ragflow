@@ -76,12 +76,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 ENV PATH=/root/.local/bin:$PATH
 
 # nodejs 12.22 on Ubuntu 22.04 is too old
-RUN --mount=type=cache,id=ragflow_apt,target=/var/cache/apt,sharing=locked \
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
-    apt purge -y nodejs npm cargo && \
-    apt autoremove -y && \
-    apt update && \
-    apt install -y nodejs
+#RUN --mount=type=cache,id=ragflow_apt,target=/var/cache/apt,sharing=locked \
+#    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+#    apt purge -y nodejs npm cargo && \
+#    apt autoremove -y && \
+#    apt update && \
+#    apt install -y nodejs
+# nodejs 20.x 安装（淘宝镜像）
+RUN apt-get update && apt-get install -y wget xz-utils \
+    && wget https://npmmirror.com/mirrors/node/latest-v20.x/node-v20.19.3-linux-x64.tar.xz \
+    && tar -xJf node-v20.19.3-linux-x64.tar.xz -C /usr/local --strip-components=1 \
+    && rm node-v20.19.3-linux-x64.tar.xz \
+    && node -v && npm -v
 
 # A modern version of cargo is needed for the latest version of the Rust compiler.
 RUN apt update && apt install -y curl build-essential \

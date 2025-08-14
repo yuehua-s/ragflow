@@ -64,6 +64,8 @@ if __name__ == "__main__":
         download_url = url[0] if isinstance(url, list) else url
         filename = url[1] if isinstance(url, list) else url.split("/")[-1]
         print(f"Downloading {filename} from {download_url}...")
+        import ssl
+        ssl._create_default_https_context = ssl._create_unverified_context  # 如果不添加这两行，下一行报错
         if not os.path.exists(filename):
             urllib.request.urlretrieve(download_url, filename)
 
